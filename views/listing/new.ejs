@@ -1,0 +1,48 @@
+<%- layout('./layouts/boilerplate.ejs') %>
+<div class="row">
+    <div class="col-8 offset-2">
+        <br>
+        <h3 class="heading">Create a New Listing</h3>
+        <form method="POST" action="/listings">
+            <div class="mb-3">
+                <label for="title" class="form-label">Title</label>
+                <input name="listing[title]" class="form-control" type="text" placeholder="Add a Good title"/>
+            </div>
+            
+            <div class="mb-3">
+                <label for="description" class="form-label">Description</label>
+                <textarea name="listing[description]" class="form-control" type="text" placeholder="Enter description"></textarea>
+            </div>
+            
+            <div class="mb-3">
+                <label for="filename" class="form-label">Filename</label>
+                <input name="listing[image][filename]" class="form-control" type="text" placeholder="Enter filename"/>
+            </div>
+
+            <div class="mb-3">
+                <label for="url" class="form-label">Image URL</label>
+                <textarea name="listing[image][url]" class="form-control" type="text" placeholder="Enter image URL"></textarea>
+            </div>
+            
+            <div class="row">
+                <div class="mb-3 md:col-4">
+                    <label for="price" class="form-label">Price</label>
+                    <input name="listing[price]" class="form-control" type="number" placeholder="Enter price"/>
+                </div>
+                
+                <div class="mb-3 md:col-8">
+                    <label for="country" class="form-label">Country</label>
+                    <input name="listing[country]" class="form-control" type="text" placeholder="Enter country"/>
+                </div>
+            </div>
+            
+            <div>
+                <label for="location" class="form-label">Location</label>
+                <input name="listing[location]" class="form-control" type="text" placeholder="Enter location"/>
+            </div>
+            <br>
+            <button class="btn-solid theme-danger mb-5">Add</button>
+            <br>
+        </form>
+    </div>
+</div>
