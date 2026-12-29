@@ -3,15 +3,17 @@
     <div class="col-8 offset-2">
     <br>
     <h3 class="heading">Edit your Listing</h3>
-    <form method="POST" action="/listings/<%= listing._id %>?_method=PUT">
+    <form method="POST" action="/listings/<%= listing._id %>?_method=PUT" data-bs-validate>
         <div class="mb-3">
             <label for="title" class="form-label">Title</label>
-            <input name="listing[title]" class="form-control" type="text" value="<%= listing.title %>"/>
+            <input name="listing[title]" class="form-control" required aria-describedby="validationInvalid01" type="text" value="<%= listing.title %>"/>
+            <div id="validationInvalid01" class="invalid-feedback">Title required</div>
         </div>
             
         <div class="mb-3">
             <label for="description" class="form-label">Description</label>
-            <textarea name="listing[description]" class="form-control" type="text"><%= listing.description %></textarea>
+            <textarea name="listing[description]" class="form-control" required aria-describedby="validation02" type="text"><%= listing.description %></textarea>
+            <div id="validation02" class="invalid-feedback">Description required</div>
         </div>
             
         <div class="mb-3">
@@ -21,24 +23,28 @@
 
         <div class="mb-3">
             <label for="url" class="form-label">Image URL</label>
-            <textarea name="listing[image][url]" class="form-control" type="text"><%= listing.image.url %></textarea>
+            <textarea name="listing[image][url]" class="form-control" required aria-describedby="validation00"  type="text"><%= listing.image.url %></textarea>
+            <div id="validation00" class="invalid-feedback">Image URL is required</div>
         </div>
             
         <div class="row">
             <div class="mb-3 md:col-4">
                 <label for="price" class="form-label">Price</label>
-                <input name="listing[price]" class="form-control" type="number" value="<%= listing.price %>"/>
+                <input name="listing[price]" class="form-control" required aria-describedby="validation03" type="number" value="<%= listing.price %>"/>
+                <div id="validation03" class="invalid-feedback">Price required</div>
             </div>
               
             <div class="mb-3 md:col-8">
                 <label for="country" class="form-label">Country</label>
-                <input name="listing[country]" class="form-control" type="text" value="<%= listing.country %>"/>
+                <input name="listing[country]" class="form-control" required aria-describedby="validation04" type="text" value="<%= listing.country %>"/>
+                <div id="validation04" class="invalid-feedback">Country required</div>
             </div>
         </div>
             
         <div>
             <label for="location" class="form-label">Location</label>
-            <input name="listing[location]" class="form-control" type="text" value="<%= listing.location %>"/>
+            <input name="listing[location]" class="form-control" required aria-describedby="validation05" type="text" value="<%= listing.location %>"/>
+            <div id="validation05" class="invalid-feedback">Location required</div>
         </div>
         <br>
         <button class="btn-solid theme-danger mb-5">Edit</button>

@@ -3,15 +3,17 @@
     <div class="col-8 offset-2">
         <br>
         <h3 class="heading">Create a New Listing</h3>
-        <form method="POST" action="/listings">
+        <form method="POST" action="/listings" data-bs-validate>
             <div class="mb-3">
                 <label for="title" class="form-label">Title</label>
-                <input name="listing[title]" class="form-control" type="text" placeholder="Add a Good title"/>
+                <input name="listing[title]" class="form-control" required aria-describedby="validationInvalid01" type="text" placeholder="Add a Good title"/>
+                <div id="validationInvalid01" class="invalid-feedback">Title required</div>
             </div>
             
             <div class="mb-3">
                 <label for="description" class="form-label">Description</label>
-                <textarea name="listing[description]" class="form-control" type="text" placeholder="Enter description"></textarea>
+                <textarea name="listing[description]" class="form-control" required aria-describedby="validation02" type="text" placeholder="Enter description"></textarea>
+                <div id="validation02" class="invalid-feedback">Description required</div>
             </div>
             
             <div class="mb-3">
@@ -27,18 +29,21 @@
             <div class="row">
                 <div class="mb-3 md:col-4">
                     <label for="price" class="form-label">Price</label>
-                    <input name="listing[price]" class="form-control" type="number" placeholder="Enter price"/>
+                    <input name="listing[price]" class="form-control" required aria-describedby="validation03" type="number" placeholder="Enter price"/>
+                    <div id="validation03" class="invalid-feedback">Price required</div>
                 </div>
                 
                 <div class="mb-3 md:col-8">
                     <label for="country" class="form-label">Country</label>
-                    <input name="listing[country]" class="form-control" type="text" placeholder="Enter country"/>
+                    <input name="listing[country]" class="form-control" required aria-describedby="validation04" type="text" placeholder="Enter country"/>
+                    <div id="validation04" class="invalid-feedback">Country required</div>
                 </div>
             </div>
             
             <div>
                 <label for="location" class="form-label">Location</label>
-                <input name="listing[location]" class="form-control" type="text" placeholder="Enter location"/>
+                <input name="listing[location]" class="form-control" required aria-describedby="validation05" type="text" placeholder="Enter location"/>
+                <div id="validation05" class="invalid-feedback">Location required</div>
             </div>
             <br>
             <button class="btn-solid theme-danger mb-5">Add</button>
