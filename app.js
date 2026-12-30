@@ -7,6 +7,7 @@ const methodOverride = require('method-override');
 const ejsMate = require('ejs-mate');
 const wrapAsync = require('./utils/wrapAsync.js');
 const ExpressError = require('./utils/ExpressError.js');
+const {listingSchema} = require('./schema.js');
 
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
@@ -34,6 +35,16 @@ async function main() {
 app.get('/', (req, res) => {
     res.send("I am Groot!");
 });
+
+const validateListing = (req, res, next) => {
+    let {error} = listingSchema.validate(req.body);
+    if(error){
+        let errMsg = error.details.map((el) => el.message).join(",");
+        throw new ExpressError(400, errMsg);
+    } else{
+        next();
+    }
+}
 
 // app.get('/listing', async(req, res) => {
 //     let listing1 = new Listing({
@@ -64,10 +75,7 @@ app.get('/listings/:id', wrapAsync(async (req, res) => {
     res.render('./listing/show.ejs', {listing});
 }))
 
-app.post('/listings', wrapAsync(async (req, res, next) => {
-    if(!req.body.listing){
-        throw new ExpressError(400, "Send valid data for listing.");
-    }
+app.post('/listings', validateListing, wrapAsync(async (req, res, next) => {
     let newListing = new Listing(req.body.listing);
     await newListing.save();
     res.redirect('/listings');
@@ -80,7 +88,7 @@ app.get('/listing/:id/edit', wrapAsync(async (req, res) => {
     res.render('./listing/edit.ejs', {listing});
 }))
 
-app.put('/listings/:id', wrapAsync(async (req, res) => {
+app.put('/listings/:id', validateListing, wrapAsync(async (req, res) => {
     if(!req.body.listing){
         throw new ExpressError(400, "Send valid data for listing.");
     }
@@ -108,5 +116,6 @@ app.all('/*splat', (req, res, next) => {
 // Error Handling Middleware
 app.use((err, req, res, next) => {
     let {status = 500, message = "Something went wrong!"} = err;
-    res.status(status).send(message);
+    res.status(status).render('./listing/error.ejs', {message});
+    // res.status(status).send(message);
 })
