@@ -8,6 +8,7 @@ const ejsMate = require('ejs-mate');
 const wrapAsync = require('./utils/wrapAsync.js');
 const ExpressError = require('./utils/ExpressError.js');
 const {listingSchema} = require('./schema.js');
+const Review = require("./models/review.js");
 
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
@@ -102,6 +103,18 @@ app.delete('/listings/:id', wrapAsync(async (req, res) => {
     await Listing.findByIdAndDelete(id);
     res.redirect('/listings');
 }))
+
+// Review Routes
+
+app.post('/listings/:id/reviews', async (req, res) => {
+    let listing = await Listing.findById(req.params.id);
+    let newReview = new Review(req.body.review);
+    listing.reviews.push(newReview);
+    await newReview.save();
+    await listing.save();
+    console.log(listing);
+    res.redirect(`/listings/${listing._id}`);
+})
 
 // To handle invalid route
 app.all('/*splat', (req, res, next) => {
